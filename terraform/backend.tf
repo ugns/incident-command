@@ -6,8 +6,6 @@ terraform {
     bucket         = "ugns-use1-terraform-state"
     dynamodb_table = "ugns-use1-terraform-state-lock"
     encrypt        = "true"
-    assume_role = {
-      role_arn = "arn:aws:iam::465691465286:role/GitHubActionsExecution"
-    }
+    profile        = "terraform-state"
   }
 }
