@@ -32,6 +32,6 @@ jobs:
               fi
             done
           '
-      - uses: ugns/reusable-workflows/actions/terraform-validate@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
+      - uses: ugns/reusable-workflows/actions/terraform-validate@17dd80c98124d3c536551a81d138563666f19105 # v0.3.0
         with:
           working-directory: terraform
