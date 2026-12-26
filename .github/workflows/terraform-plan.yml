@@ -44,7 +44,7 @@ jobs:
           state-role: ${{ vars.AWS_TERRAFORM_STATE_PLAN_ROLE_ARN }}
           workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_PLAN_ROLE_ARN }}
           aws-region: us-east-1
-      - uses: ugns/reusable-workflows/actions/terraform-plan@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
+      - uses: ugns/reusable-workflows/actions/terraform-plan@17dd80c98124d3c536551a81d138563666f19105 # v0.3.0
         id: plan
         env:
           LAUNCHDARKLY_ACCESS_TOKEN: ${{ secrets.LAUNCHDARKLY_ACCESS_TOKEN }}
