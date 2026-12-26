@@ -2,6 +2,38 @@
 
 <!-- version list -->
 
+## v1.32.4 (2026-12-26)
+
+### Bug Fixes
+
+- **deps**: Update dependency authlib to v1.10.0
+  ([`164d1d3`](https://github.com/ugns/incident-command/commit/164d1d3ff904817d2fb6570b2d69e1c90a02c347))
+
+- **deps**: Update dependency aws-xray-sdk to v2.16.0
+  ([`1c3ba79`](https://github.com/ugns/incident-command/commit/1c3ba79a413ee47e4c9681fd6babbb18d56f001e))
+
+- **deps**: Update dependency boto3 to v1.45.7
+  ([`7e76044`](https://github.com/ugns/incident-command/commit/7e76044e58fd29b5be26680576fd97a92cc9b39a))
+
+- **deps**: Update dependency launchdarkly-server-sdk to v9.23.0
+  ([`1c64d51`](https://github.com/ugns/incident-command/commit/1c64d5147518714b1e93753653dc88110780697c))
+
+- **deps**: Update dependency pypdf to v6.21.4
+  ([`5eeb975`](https://github.com/ugns/incident-command/commit/5eeb975b589e52f6bf83366135bff3c4e3087434))
+
+- **deps**: Update dependency reportlab to v4.5.1
+  ([`ed732b9`](https://github.com/ugns/incident-command/commit/ed732b99cfee07ff0926ae58a885f9d3eeccb712))
+
+- **deps**: Update dependency requests to v2.34.2
+  ([`e18792b`](https://github.com/ugns/incident-command/commit/e18792b4b5bd62b47e04cdb5e3d3c16bc5a97bd1))
+
+- **renovate**: Allow missing Lambda Python image release timestamps
+  ([`762fa12`](https://github.com/ugns/incident-command/commit/762fa122df656db5df7147634c5faad58a6cbf8f))
+
+- **renovate**: Allow missing timestamps for GitHub Actions digest pins
+  ([`3270181`](https://github.com/ugns/incident-command/commit/32701812a12e084a7df2fb5f6bbd1f08df8d6839))
+
+
 ## v1.32.3 (2026-10-22)
 
 ### Bug Fixes
