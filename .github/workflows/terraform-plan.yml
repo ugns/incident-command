@@ -1,0 +1,65 @@
+name: Terraform plan
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: terraform-infrastructure
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      LAUNCHDARKLY_ACCESS_TOKEN: ${{ secrets.LAUNCHDARKLY_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Lambda Layer and package in Lambda Python 3.13 Docker
+        run: |
+          docker run --rm \
+            -u $(id -u):$(id -g) \
+            -e HOME=/tmp \
+            -v "$PWD":/var/task \
+            -w /var/task \
+            --entrypoint /bin/bash public.ecr.aws/lambda/python:3.13 -c '
+            python -m pip install --upgrade pip
+            if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+            pip install --no-cache-dir . -t shared/python
+            cd lambda/reports
+            for pdf in *.pdf; do
+              json="${pdf%.pdf}.json"
+              if [ ! -f "$json" ]; then
+                python extract_fields.py "$pdf" "$json"
+              fi
+            done
+          '
+      - uses: ugns/actions-configure-terraform-aws@5ea37f05a83d433157e2f5c883edaba337cc4ba1
+        with:
+          broker-role: ${{ vars.AWS_TERRAFORM_BROKER_PLAN_ROLE_ARN }}
+          state-role: ${{ vars.AWS_TERRAFORM_STATE_PLAN_ROLE_ARN }}
+          workload-role: ${{ vars.AWS_TERRAFORM_WORKLOAD_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: ugns/reusable-workflows/actions/terraform-plan@de2969f975475c0011297ff6230e4489acab7a74 # v0.2.0
+        id: plan
+        with:
+          working-directory: terraform
+          backend-key: ${{ github.repository }}/terraform.tfstate
+          environment: terraform-deploy
+          plan-artifact-password: ${{ secrets.TERRAFORM_PLAN_ARTIFACT_PASSWORD }}
+          publish-plan: ${{ github.event_name != 'pull_request' }}
+      - name: Preserve Lambda deployment assets
+        if: github.event_name != 'pull_request' && steps.plan.outputs.has-changes == 'true'
+        run: tar -czf lambda-package.tar.gz shared lambda
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request' && steps.plan.outputs.has-changes == 'true'
+        with:
+          name: lambda-package-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lambda-package.tar.gz
+          if-no-files-found: error
