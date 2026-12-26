@@ -1,8 +1,3 @@
-variable "launchdarkly_access_token" {
-  description = "LaunchDarkly API access token for Terraform."
-  type        = string
-}
-
 variable "aws_profile" {
   description = "AWS profile used by the Terraform AWS provider."
   type        = string
