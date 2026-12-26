@@ -6,7 +6,7 @@ terraform {
     }
     launchdarkly = {
       source  = "launchdarkly/launchdarkly"
-      version = "2.30.4"
+      version = "2.30.5"
     }
   }
   required_version = ">= 1.10.0"
