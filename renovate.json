@@ -73,12 +73,23 @@
         "pinDigest"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "major-update"
+      ]
     }
   ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "automerge": false,
-    "minimumReleaseAge": "0 days"
+    "minimumReleaseAge": "0 days",
+    "addLabels": [
+      "security"
+    ]
   },
   "lockFileMaintenance": {
     "enabled": true,
