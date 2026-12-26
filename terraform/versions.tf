@@ -17,6 +17,4 @@ provider "aws" {
   profile = var.aws_profile
 }
 
-provider "launchdarkly" {
-  access_token = var.launchdarkly_access_token
-}
+provider "launchdarkly" {}
