@@ -1,6 +1,66 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
-  ]
+    "config:recommended",
+    ":gitSignOff",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "3 days",
+  "automerge": false,
+  "platformAutomerge": false,
+  "dependencyDashboard": true,
+  "enabledManagers": [
+    "github-actions",
+    "terraform",
+    "terraform-version",
+    "pep621",
+    "pip_requirements",
+    "custom.regex"
+  ],
+  "addLabels": [
+    "renovate"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "public\\.ecr\\.aws/lambda/python:(?<currentValue>\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "public.ecr.aws/lambda/python",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^terraform/variables\\.tf$/"
+      ],
+      "matchStrings": [
+        "variable\\s+\"lambda_runtime\"\\s*\\{[^}]*?default\\s*=\\s*\"python(?<currentValue>\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "python-version"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDepNames": [
+        "public.ecr.aws/lambda/python",
+        "python"
+      ],
+      "groupName": "Python runtime and build environment"
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "minimumReleaseAge": "0 days"
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false
+  }
 }
