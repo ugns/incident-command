@@ -7,7 +7,7 @@ variable "aws_profile" {
 variable "lambda_runtime" {
   description = "Runtime for Lambda functions"
   type        = string
-  default     = "python3.13"
+  default     = "python3.15"
 }
 
 variable "stage_name" {
