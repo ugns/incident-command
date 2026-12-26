@@ -60,7 +60,6 @@ lambda/*/*.pyc
 *.tfstate
 *.tfstate.*
 crash.log
-.terraform.lock.hcl
 
 # Local environment variables
 .env
