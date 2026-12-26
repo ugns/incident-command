@@ -12,7 +12,7 @@ dependencies = [
     "launchdarkly-server-sdk==9.23.0",
     "pypdf[crypto]==6.21.4",
     "python-jose[cryptography]==3.5.0",
-    "reportlab==4.5.1",
+    "reportlab==5.2.0",
     "requests==2.34.2",
     "aws-lambda-typing==2.20.0",
     "aws-xray-sdk==2.16.0",
