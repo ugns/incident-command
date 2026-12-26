@@ -1,11 +1,7 @@
-variable "launchdarkly_access_token" {
-  description = "LaunchDarkly API access token for Terraform."
+variable "aws_profile" {
+  description = "AWS profile used by the Terraform AWS provider."
   type        = string
-}
-
-variable "gh_action_role" {
-  description = "AWS IAM ARN for Terraform GitHub Actions"
-  type        = string
+  default     = "terraform-workload"
 }
 
 variable "lambda_runtime" {

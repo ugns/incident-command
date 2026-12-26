@@ -9,16 +9,12 @@ terraform {
       version = "2.30.4"
     }
   }
-  required_version = ">= 1.0"
+  required_version = ">= 1.10.0"
 }
 
 provider "aws" {
-  region = "us-east-1"
-  assume_role {
-    role_arn = var.gh_action_role
-  }
+  region  = "us-east-1"
+  profile = var.aws_profile
 }
 
-provider "launchdarkly" {
-  access_token = var.launchdarkly_access_token
-}
+provider "launchdarkly" {}
