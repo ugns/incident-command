@@ -13,10 +13,8 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-1"
-  assume_role {
-    role_arn = var.gh_action_role
-  }
+  region  = "us-east-1"
+  profile = var.aws_profile
 }
 
 provider "launchdarkly" {
